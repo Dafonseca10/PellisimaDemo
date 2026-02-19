@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pellisima - Calzado de calidad desde 1990 en Maracaibo">
+  <title>Pellisima - Desde 1990</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="top-bar">
+      Envíos gratis en compras mayores a $50 🚚
+    </div>
+    <nav class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">⚡</div>
+        <span>Pellisima</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#mujeres">Mujeres</a></li>
+        <li><a href="#hombres">Hombres</a></li>
+        <li><a href="#ninos">Niños</a></li>
+      </ul>
+      <button class="cart-btn" id="cartBtn">
+        🛒 Carrito (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>El Calzado Perfecto<br>Para Cada Paso</h1>
+      <p>Desde 1990 vistiendo los pies de Maracaibo</p>
+      <a href="#productos" class="hero-cta">Ver Catálogo</a>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <div class="filters-section" id="productos">
+    <div class="filters-container">
+      <div class="filter-group">
+        <button class="filter-btn active" data-category="all">Todos</button>
+        <button class="filter-btn" data-category="mujeres">Mujeres</button>
+        <button class="filter-btn" data-category="hombres">Hombres</button>
+        <button class="filter-btn" data-category="ninos">Niños</button>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-type="all">Todos los tipos</button>
+        <button class="filter-btn" data-type="deportivo">Deportivo</button>
+        <button class="filter-btn" data-type="casual">Casual</button>
+        <button class="filter-btn" data-type="formal">Formal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products-section">
+    <h2 class="section-title">Nuestro Catálogo</h2>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <h3>No hay productos con esos filtros</h3>
+      <p>Intenta con otra combinación</p>
+    </div>
+  </section>
+
+  <!-- MODAL PRODUCTO -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-grid">
+        <div class="image-slider">
+          <div class="slider-main" id="sliderMain">👟</div>
+          <div class="slider-thumbs" id="sliderThumbs"></div>
+        </div>
+        <div class="product-details" id="productDetails"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART BAR -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-info">
+      <span id="cartItemsText">0 productos</span>
+    </div>
+    <div class="cart-actions">
+      <button class="btn btn-secondary" id="viewCartBtn">Ver Carrito</button>
+      <button class="btn btn-primary" id="checkoutBtn">Hacer Pedido</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><strong>Pellisima</strong> - Desde 1990</p>
+    <p>Maracaibo, Venezuela 🇻🇪</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
