@@ -259,6 +259,57 @@ function updateCartUI() {
 }
 
 function checkout() {
+  openCartModal();
+}
+
+function openCartModal() {
+  const modal = document.getElementById('cartModal');
+  const cartItemsContainer = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  
+  if (cart.length === 0) {
+    cartItemsContainer.innerHTML = `
+      <div class="cart-empty">
+        <p>Tu carrito está vacío</p>
+      </div>
+    `;
+    cartTotal.textContent = '$0';
+  } else {
+    cartItemsContainer.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.icon}</div>
+        <div class="cart-item-details">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-meta">
+            ${item.category} · Talla: ${item.selectedSize} · Color: ${item.selectedColor}
+          </div>
+        </div>
+        <div class="cart-item-price">$${item.price}</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${index})">✕ Quitar</button>
+      </div>
+    `).join('');
+    
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    cartTotal.textContent = `$${total}`;
+  }
+  
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCartModal() {
+  const modal = document.getElementById('cartModal');
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCart();
+  openCartModal(); // Refrescar el modal
+}
+
+function sendToWhatsApp() {
   if (cart.length === 0) {
     alert('El carrito está vacío');
     return;
@@ -285,6 +336,7 @@ function checkout() {
     : `https://wa.me/?text=${encodeURIComponent(message)}`;
 
   window.open(whatsappUrl, '_blank');
+  closeCartModal();
 }
 
 // ============ FILTROS ============
@@ -319,12 +371,23 @@ function setupEventListeners() {
     if (e.target.id === 'productModal') closeModal();
   });
   
-  document.getElementById('checkoutBtn').addEventListener('click', checkout);
-  document.getElementById('cartBtn').addEventListener('click', checkout);
-  document.getElementById('viewCartBtn').addEventListener('click', checkout);
+  // Carrito
+  document.getElementById('checkoutBtn').addEventListener('click', openCartModal);
+  document.getElementById('cartBtn').addEventListener('click', openCartModal);
+  document.getElementById('viewCartBtn').addEventListener('click', openCartModal);
+  
+  // Modal del carrito
+  document.getElementById('cartModalClose').addEventListener('click', closeCartModal);
+  document.getElementById('cartModal').addEventListener('click', (e) => {
+    if (e.target.id === 'cartModal') closeCartModal();
+  });
+  document.getElementById('sendWhatsApp').addEventListener('click', sendToWhatsApp);
   
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeCartModal();
+    }
   });
 }
 

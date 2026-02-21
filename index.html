@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pellisima - Calzado de calidad desde 1990 en Maracaibo">
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <title>Pellisima - Desde 1990</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -11,12 +12,11 @@
   <!-- HEADER -->
   <header class="header">
     <div class="top-bar">
-      Envíos gratis en compras mayores a $50 🚚
+      Venta de calzado al mayor y al detal - En todo momento y toda ocasión
     </div>
     <nav class="nav-container">
       <a href="#" class="logo">
-        <div class="logo-icon">⚡</div>
-        <span>Pellisima</span>
+        <img src="img/logo.png" alt="Pellisima" class="logo-img">
       </a>
       <ul class="nav-links">
         <li><a href="#mujeres">Mujeres</a></li>
@@ -87,14 +87,63 @@
     </div>
     <div class="cart-actions">
       <button class="btn btn-secondary" id="viewCartBtn">Ver Carrito</button>
-      <button class="btn btn-primary" id="checkoutBtn">Hacer Pedido</button>
+      <button class="btn btn-primary" id="checkoutBtn">Enviar Pedido</button>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-modal-content">
+      <div class="cart-modal-header">
+        <h2>🛒 Tu Carrito</h2>
+        <button class="cart-modal-close" id="cartModalClose">×</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- Items del carrito se cargan dinámicamente -->
+      </div>
+      <div class="cart-modal-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">$0</span>
+        </div>
+        <button class="btn btn-primary" id="sendWhatsApp">📱 Enviar Pedido por WhatsApp</button>
+      </div>
     </div>
   </div>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p><strong>Pellisima</strong> - Desde 1990</p>
-    <p>Maracaibo, Venezuela 🇻🇪</p>
+    <div class="footer-main">
+      <!-- Columna 1: Ubicaciones -->
+      <div class="footer-section">
+        <h3>📍 NUESTRAS TIENDAS</h3>
+        <p>CC Ciudad Chinita</p>
+        <p>CC Gran Bazar</p>
+        <p>Av. 15 Sierra Maestra</p>
+        <p style="margin-top: 15px;"><strong>Maracaibo, Venezuela</strong></p>
+      </div>
+
+      <!-- Columna 2: Horario y Contacto -->
+      <div class="footer-section">
+        <h3>🕐 HORARIO DE ATENCIÓN</h3>
+        <p><strong>Lunes a Domingo</strong></p>
+        <p>9:00 AM - 6:00 PM</p>
+        <p style="margin-top: 20px;"><strong>WhatsApp:</strong></p>
+        <p><a href="https://wa.me/584246198481">+58 424-6198481</a></p>
+      </div>
+
+      <!-- Columna 3: Redes Sociales -->
+      <div class="footer-section">
+        <h3>📲 SÍGUENOS</h3>
+        <p><a href="https://www.tiktok.com/@calzadospellisima" target="_blank">TikTok: @calzadospellisima</a></p>
+        <p><a href="https://www.instagram.com/calzadospellisima_" target="_blank">Instagram: @calzadospellisima_</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <strong>Pellisima</strong>. Todos los derechos reservados.</p>
+      <p>Pellisima® es una marca registrada. Queda prohibida la reproducción total o parcial sin autorización.</p>
+    </div>
   </footer>
 
   <script src="js/main.js"></script>
