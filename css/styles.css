@@ -240,6 +240,19 @@ body {
   overflow: hidden;
 }
 
+/* NUEVO: imagen real del producto */
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
 .product-badge {
   position: absolute;
   top: 12px;
@@ -251,6 +264,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
+  z-index: 2;
 }
 
 .product-info {
@@ -270,7 +284,7 @@ body {
 }
 
 .product-price {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 900;
   color: var(--black);
 }
@@ -376,6 +390,15 @@ body {
   justify-content: center;
   font-size: 120px;
   margin-bottom: 16px;
+  overflow: hidden;
+}
+
+/* NUEVO: imagen principal del modal */
+.slider-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .slider-thumbs {
@@ -395,11 +418,20 @@ body {
   justify-content: center;
   font-size: 32px;
   transition: border-color 0.2s;
+  overflow: hidden;
 }
 
 .thumb:hover,
 .thumb.active {
   border-color: var(--yellow);
+}
+
+/* NUEVO: thumb con imagen real */
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .product-details h2 {
@@ -414,9 +446,15 @@ body {
 }
 
 .product-details .price {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 900;
   margin-bottom: 24px;
+}
+
+.color-actual-nombre {
+  font-weight: 500;
+  color: #666;
+  text-transform: capitalize;
 }
 
 .option-group {
@@ -583,6 +621,16 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 32px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* NUEVO: imagen real en el carrito */
+.cart-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .cart-item-details {
@@ -601,7 +649,8 @@ body {
 
 .cart-item-price {
   font-weight: 700;
-  font-size: 18px;
+  font-size: 16px;
+  white-space: nowrap;
 }
 
 .cart-item-remove {
@@ -610,7 +659,7 @@ body {
   color: #DC2626;
   cursor: pointer;
   padding: 8px;
-  font-size: 14px;
+  font-size: 18px;
   transition: opacity 0.2s;
 }
 
