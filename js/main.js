@@ -1,5 +1,5 @@
 // ============================================
-// PELLISIMA - E-COMMERCE (v2 con CDN Bunny)
+// PELLISIMA - E-COMMERCE (v3 con subcategorias)
 // ============================================
 
 // ============ CONFIGURACIÓN ============
@@ -19,6 +19,27 @@ const CATEGORIA_FILTRO = {
   'mujeres': 'DAMA',
   'hombres': 'CABA',
   'ninos': 'NINO'
+};
+
+// Mapeo de subcategoría del JSON al nombre legible que se muestra
+const SUBCATEGORIA_LABEL = {
+  'FORMAL': 'Formal',
+  'CASUAL': 'Casual',
+  'DEPORTIVO': 'Deportivo',
+  'BOTAS-DE-SEGURIDAD': 'Seguridad',
+  'GOMAS-RS21': 'Deportivo',
+  'TACOS': 'Tacos',
+  'ESCOLAR': 'Escolar'
+};
+
+// Mapeo de filtros: cada filtro incluye una o varias subcategorías del JSON
+const FILTRO_TIPO = {
+  'deportivo': ['DEPORTIVO', 'GOMAS-RS21'],
+  'casual': ['CASUAL'],
+  'formal': ['FORMAL'],
+  'seguridad': ['BOTAS-DE-SEGURIDAD'],
+  'tacos': ['TACOS'],
+  'escolar': ['ESCOLAR']
 };
 
 // ============ ESTADO GLOBAL ============
@@ -83,9 +104,8 @@ function getImagenPrincipal(producto) {
   return producto.colores[0].imagenes[0];
 }
 
-function capitalize(str) {
-  if (!str) return '';
-  return str.charAt(0).toUpperCase() + str.slice(1);
+function getSubcategoriaLabel(subcategoria) {
+  return SUBCATEGORIA_LABEL[subcategoria] || subcategoria;
 }
 
 // ============ RENDERIZAR PRODUCTOS ============
@@ -94,13 +114,18 @@ function renderProducts() {
   const emptyState = document.getElementById('emptyState');
 
   const filtered = products.filter(p => {
+    // Filtro categoria
     let catMatch = true;
     if (currentFilters.category !== 'all') {
       const catEsperada = CATEGORIA_FILTRO[currentFilters.category];
       catMatch = p.categoria === catEsperada;
     }
-    const typeMatch = currentFilters.type === 'all' ||
-                      (p.tipo && p.tipo.toLowerCase() === currentFilters.type);
+    // Filtro tipo (subcategoria)
+    let typeMatch = true;
+    if (currentFilters.type !== 'all') {
+      const subcatsPermitidas = FILTRO_TIPO[currentFilters.type] || [];
+      typeMatch = subcatsPermitidas.includes(p.subcategoria);
+    }
     return catMatch && typeMatch;
   });
 
@@ -116,12 +141,12 @@ function renderProducts() {
   grid.innerHTML = filtered.map(p => {
     const imgPrincipal = getImagenPrincipal(p);
     const categoria = CATEGORIA_LABEL[p.categoria] || p.categoria;
-    const tipo = capitalize(p.tipo) || 'Casual';
+    const subcatLabel = getSubcategoriaLabel(p.subcategoria);
 
     return `
       <div class="product-card" onclick="openProductModal('${p.id}')">
         <div class="product-image">
-          <span class="product-badge">${tipo}</span>
+          <span class="product-badge">${subcatLabel}</span>
           ${imgPrincipal
             ? `<img src="${imgPrincipal.medium}"
                    srcset="${imgPrincipal.thumb} 400w, ${imgPrincipal.medium} 800w"
@@ -134,7 +159,7 @@ function renderProducts() {
         </div>
         <div class="product-info">
           <div class="product-name">${p.nombre}</div>
-          <div class="product-category">${categoria} · ${tipo}</div>
+          <div class="product-category">${categoria} · ${subcatLabel}</div>
           <div class="product-price">${formatPrecio(p.precio)}</div>
           <div class="product-actions">
             <button class="btn btn-primary" onclick="event.stopPropagation(); openProductModal('${p.id}')">
@@ -170,7 +195,7 @@ function renderModalContent() {
   const imagenes = colorActual.imagenes;
   const imagenActual = imagenes[selectedImageIndex];
   const categoria = CATEGORIA_LABEL[selectedProduct.categoria] || selectedProduct.categoria;
-  const tipo = capitalize(selectedProduct.tipo) || 'Casual';
+  const subcatLabel = getSubcategoriaLabel(selectedProduct.subcategoria);
 
   // Slider principal
   const sliderMain = document.getElementById('sliderMain');
@@ -187,10 +212,13 @@ function renderModalContent() {
   `).join('');
 
   // Detalles
+  // Si solo hay 1 color y es "UNICO", ocultamos el selector de color
+  const hayVariosColores = selectedProduct.colores.length > 1 || colorActual.slug !== 'UNICO';
+
   const details = document.getElementById('productDetails');
   details.innerHTML = `
     <h2>${selectedProduct.nombre}</h2>
-    <div class="category">${categoria} · ${tipo}</div>
+    <div class="category">${categoria} · ${subcatLabel}</div>
     <div class="price">${formatPrecio(selectedProduct.precio)}</div>
 
     <div class="option-group">
@@ -202,19 +230,21 @@ function renderModalContent() {
       </div>
     </div>
 
-    <div class="option-group">
-      <label>Color: <span class="color-actual-nombre">${colorActual.nombre}</span></label>
-      <div class="color-grid">
-        ${selectedProduct.colores.map((c, i) => `
-          <button
-            class="color-btn ${i === selectedColorIndex ? 'active' : ''}"
-            style="background: ${c.hex}; ${c.hex === '#FFFFFF' ? 'border-color: #ddd;' : ''}"
-            onclick="selectColor(${i})"
-            title="${c.nombre}">
-          </button>
-        `).join('')}
+    ${hayVariosColores ? `
+      <div class="option-group">
+        <label>Color: <span class="color-actual-nombre">${colorActual.nombre}</span></label>
+        <div class="color-grid">
+          ${selectedProduct.colores.map((c, i) => `
+            <button
+              class="color-btn ${i === selectedColorIndex ? 'active' : ''}"
+              style="background: ${c.hex}; ${c.hex === '#FFFFFF' ? 'border-color: #ddd;' : ''}"
+              onclick="selectColor(${i})"
+              title="${c.nombre}">
+            </button>
+          `).join('')}
+        </div>
       </div>
-    </div>
+    ` : ''}
 
     <button class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 16px;" onclick="addToCart()">
       Agregar al Carrito
@@ -269,7 +299,7 @@ function addToCart() {
     sku: colorActual.sku,
     nombre: selectedProduct.nombre,
     categoria: CATEGORIA_LABEL[selectedProduct.categoria] || selectedProduct.categoria,
-    tipo: selectedProduct.tipo,
+    subcategoria: getSubcategoriaLabel(selectedProduct.subcategoria),
     precio: selectedProduct.precio,
     talla: selectedSize,
     color: colorActual.nombre,
